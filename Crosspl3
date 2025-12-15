@@ -1,0 +1,80 @@
+class TemperatureMeasurement {
+  DateTime _date;
+  double _temperature;
+  String _comment;
+
+  TemperatureMeasurement(this._date, this._temperature, this._comment);
+
+  DateTime get date => _date;
+  double get temperature => _temperature;
+  String get comment => _comment;
+
+  set date(DateTime value) => _date = value;
+  set temperature(double value) => _temperature = value;
+  set comment(String value) => _comment = value;
+
+  @override
+  String toString() {
+    return "Дата: ${_date.toIso8601String()}, "
+        "Температура: $_temperature°C, "
+        "Коментар: $_comment";
+  }
+}
+
+class Weather {
+  int _year;
+  String _comment;
+  Set<TemperatureMeasurement> _measurements;
+
+  Weather(this._year, this._comment) : _measurements = {};
+
+  int get year => _year;
+  String get comment => _comment;
+
+  set comment(String value) => _comment = value;
+
+  void addMeasurement(TemperatureMeasurement m) {
+    _measurements.add(m);
+  }
+
+  TemperatureMeasurement? minTemperature() {
+    if (_measurements.isEmpty) return null;
+    return _measurements.reduce((a, b) =>
+        a.temperature < b.temperature ? a : b);
+  }
+
+  TemperatureMeasurement? maxWordsInComment() {
+    if (_measurements.isEmpty) return null;
+    return _measurements.reduce((a, b) =>
+        a.comment.split(" ").length > b.comment.split(" ").length ? a : b);
+  }
+
+  String lastWordInComment() {
+    var words = _comment.trim().split(" ");
+    return words.isNotEmpty ? words.last : "";
+  }
+
+  void printInfo() {
+    print("Рік: $_year");
+    print("Коментар: $_comment");
+    print("Виміри:");
+    _measurements.forEach((m) => print(m));
+  }
+}
+
+void main() {
+  var weather = Weather(2025, "bumbumbum bambam");
+
+  weather.addMeasurement(TemperatureMeasurement(
+      DateTime(2025, 1, 10), -5.3, "bim bim bim"));
+  weather.addMeasurement(TemperatureMeasurement(
+      DateTime(2025, 6, 15), 32.0, "br br patapim"));
+  weather.addMeasurement(TemperatureMeasurement(
+      DateTime(2025, 9, 20), 18.5, "qwertyu asdfgh"));
+
+  weather.printInfo();
+
+  print("Мінімальна температура: ${weather.minTemperature()}");
+  print("Найбільша кількість слів: ${weather.maxWordsInComment()}");
+  print("Останнє слово: ${weather.lastWordInComment()}");
+}
